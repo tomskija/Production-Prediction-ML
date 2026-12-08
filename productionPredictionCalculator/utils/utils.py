@@ -105,7 +105,7 @@ def analyzeAndSelectFeatures(
     ########################################################################################
     x            = df.iloc[:, :-1]
     feature_cols = x.columns.tolist()
-    y            = df[[target_feature]]
+    y            = df[target_feature]
     lab_enc      = preprocessing.LabelEncoder()
     y_encoded    = lab_enc.fit_transform(y)
     ########################################################################################
