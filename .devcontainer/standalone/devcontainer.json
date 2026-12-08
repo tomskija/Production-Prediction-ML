@@ -1,6 +1,6 @@
 {
-  "name": "production-prediction",
-  "dockerComposeFile": "../docker-compose.yml",
+  "name": "Production-Prediction-ML (standalone)",
+  "dockerComposeFile": "../../docker-compose.yml",
   "service": "calculator",
   "workspaceFolder": "/workspace",
   "customizations": {

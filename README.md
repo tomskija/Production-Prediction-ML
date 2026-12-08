@@ -74,7 +74,7 @@ git clone https://github.com/tomskija/Production-Prediction-ML.git
 cd Production-Prediction-ML
 ```
 
-Open the folder in VS Code and select **Reopen in Container**. Docker Compose spins up four services automatically: the calculator, FastAPI server, MLflow tracking server, and PostgreSQL. `npm install` runs automatically so the frontend is ready to go.
+Open the folder in VS Code and select **Reopen in Container**, then pick **standalone**. Docker Compose spins up four services automatically: the calculator, FastAPI server, MLflow tracking server, and PostgreSQL. `npm install` runs automatically so the frontend is ready to go. If you have [ML-Dev-Workspace](https://github.com/tomskija/ML-Dev-Workspace) cloned next to this repo and running, pick **ML-Dev-Workspace** instead and this project joins the shared stack (shared MLflow and the ML Platform UI) without spinning up its own.
 
 **Run the pipeline from the terminal:**
 ```bash
@@ -175,7 +175,9 @@ Everything saves to `Figures and Results/` and is logged to MLflow as artifacts:
 
 ```
 Production-Prediction-ML/
-├── .devcontainer/devcontainer.json     # Dev container config (ports 3000, 5000, 8000)
+├── .devcontainer/
+│   ├── standalone/                     # Runs this repo on its own (ports 3000, 5000, 8000)
+│   └── workspace/                      # Joins the ML-Dev-Workspace stack
 ├── .github/workflows/
 │   ├── ci.yml                          # GitHub Actions CI, builds Docker stack, runs pytest
 │   └── cd.yml                          # CD placeholder, wired up in Sprint 4

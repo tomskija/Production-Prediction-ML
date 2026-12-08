@@ -51,13 +51,13 @@ def checkData(inputData=[]):
     return inputData
 
 ###############################################################################
-def loadCleanDataAndSetOutputDirectory(localTesing=False, db=None):
+def loadCleanDataAndSetOutputDirectory(localTesting=False, db=None):
     ###########################################################################
     path_db = 'Figures and Results'
     if not os.path.exists(path_db): os.makedirs(path_db)
     else: shutil.rmtree(path_db); os.makedirs(path_db)
     ###########################################################################
-    if localTesing:
+    if localTesting:
         thisDirNameParent = dirname(dirname(__file__))
         df = pd.read_csv(join(thisDirNameParent, 'Data/Unconventional_Synthetic_Dataset.csv'))
         if 'WellIndex' in df.columns: df = df.drop(columns=['WellIndex'])

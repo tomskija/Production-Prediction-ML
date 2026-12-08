@@ -24,7 +24,7 @@ from utils.utils import (
 )
 
 ###############################################################################
-async def calculate(inJson={}, localTesing=False):
+async def calculate(inJson={}, localTesting=False):
     ###########################################################################
     setupMLFlow()
     ###########################################################################
@@ -32,8 +32,8 @@ async def calculate(inJson={}, localTesing=False):
         inputData      = standardInputWrapper(inJson=inJson)
         output_wrapper = standardOutputWrapper()
         inputData      = checkData(inputData=inputData)
-        db             = DBConfig(localTesing=localTesing)
-        df, path_db    = loadCleanDataAndSetOutputDirectory(localTesing=localTesing, db=db)
+        db             = DBConfig(localTesting=localTesting)
+        df, path_db    = loadCleanDataAndSetOutputDirectory(localTesting=localTesting, db=db)
         #######################################################################
         with mlflow.start_run(run_name=f"pipeline_{inputData['name']}") as run:
             mlflow.set_tag('sampling_method', 'TBD')
@@ -116,7 +116,7 @@ async def main():
     ###########################################################################
     with open(fileDirName) as json_file:
         inJson = json.load(json_file)
-    output_wrapper = await calculate(inJson=inJson, localTesing=True)
+    output_wrapper = await calculate(inJson=inJson, localTesting=True)
     ###########################################################################
     if runLocalPytests:
         output_wrapper.dump_json(join(thisDirName, "../tests/out_jsons/output_example_test" + str(testNum))+'.json')

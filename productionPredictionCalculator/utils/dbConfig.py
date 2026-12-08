@@ -54,13 +54,13 @@ SCHEMA_RUN_RESULTS_PG = SCHEMA_RUN_RESULTS.replace('INTEGER PRIMARY KEY AUTOINCR
 class DBConfig:
     """
     Handles SQLite (local) and PostgreSQL (production) connections and operations.
-    DB type is determined by environment — localTesing=True uses SQLite, else PostgreSQL.
+    DB type is determined by environment — localTesting=True uses SQLite, else PostgreSQL.
     """
     ########################################################################################
-    def __init__(self, localTesing=False):
-        self.localTesing = localTesing
+    def __init__(self, localTesting=False):
+        self.localTesting = localTesting
         self.conn        = None
-        if localTesing:
+        if localTesting:
             self._connect_sqlite()
         else:
             self._connect_postgres()
@@ -110,7 +110,7 @@ class DBConfig:
         """Insert well data DataFrame into DB."""
         df = df.copy()
         df['run_id'] = run_id
-        df.to_sql('well_data', self.conn, if_exists='append', index=False) if self.localTesing else self._insert_postgres(df=df, table='well_data')
+        df.to_sql('well_data', self.conn, if_exists='append', index=False) if self.localTesting else self._insert_postgres(df=df, table='well_data')
         print(f"Inserted {len(df)} rows into well_data")
 
     ########################################################################################
@@ -118,7 +118,7 @@ class DBConfig:
         """Insert a run results dict into DB."""
         cur = self.conn.cursor()
         cols = ', '.join(results.keys())
-        if self.localTesing:
+        if self.localTesting:
             placeholders = ', '.join(['?' for _ in results])
             cur.execute(f"INSERT INTO run_results ({cols}) VALUES ({placeholders})", list(results.values()))
         else:
