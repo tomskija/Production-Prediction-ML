@@ -7,7 +7,7 @@
                 "valueType": 2
             },
             {
-                "name": "max_pred_norm",
+                "name": "max_pred_norm",git push -u origin release/dev
                 "value": 1.3875,
                 "valueType": 2
             },
