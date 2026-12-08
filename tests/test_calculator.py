@@ -60,7 +60,7 @@ outFiles = ["output_example_test1.json"]
 ############################################################################################
 def test1():
     """
-    Smoke test + output comparison for example_test1.json (run_bnn=0, localTesing=True).
+    Smoke test + output comparison for example_test1.json (run_bnn=0, localTesting=True).
     Runs the full RF pipeline and compares output against saved fixture.
     On first run, saves the fixture automatically.
     """
@@ -70,7 +70,7 @@ def test1():
     ########################################################################################
     with open(fileNameIn) as f: inJson = json.load(f)
     ########################################################################################
-    output_wrapper = asyncio.run(calculate(inJson=inJson, localTesing=True))
+    output_wrapper = asyncio.run(calculate(inJson=inJson, localTesting=True))
     ########################################################################################
     # Basic smoke assertions
     assert output_wrapper is not None, "calculate() returned None"
